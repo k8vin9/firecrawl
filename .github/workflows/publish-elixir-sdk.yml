@@ -146,7 +146,7 @@ jobs:
   supersede:
     name: Supersede unapproved runs
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     defaults:
       run:
         working-directory: .
@@ -166,7 +166,7 @@ jobs:
   release-summary:
     name: Release summary
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     defaults:
       run:
         working-directory: .

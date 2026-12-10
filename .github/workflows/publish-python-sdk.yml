@@ -62,7 +62,7 @@ jobs:
     name: Supersede unapproved runs
     needs: build
     if: needs.build.outputs.publish == 'true' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     permissions:
       actions: write
       contents: read
@@ -80,7 +80,7 @@ jobs:
     name: Release summary
     needs: build
     if: needs.build.outputs.publish == 'true' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     permissions:
       contents: read
       actions: read
@@ -109,7 +109,7 @@ jobs:
     name: Publish to PyPI
     needs: [build, release-summary]
     if: needs.build.outputs.publish == 'true' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     environment: release
     concurrency:
       group: ${{ github.workflow }}-release-${{ github.ref }}

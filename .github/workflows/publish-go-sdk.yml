@@ -22,7 +22,7 @@ jobs:
   supersede:
     name: Supersede unapproved runs
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     permissions:
       actions: write
       contents: read
@@ -39,7 +39,7 @@ jobs:
   release-summary:
     name: Release summary
     if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: runcloud-standard-4
     permissions:
       contents: read
       actions: read
